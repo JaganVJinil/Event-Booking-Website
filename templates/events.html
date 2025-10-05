@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Available Events{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Available Events</h2>
+    {% for event in events %}
+        <div class="event-card">
+            <div class="event-title">{{ event.title }}</div>
+            <div class="event-details">
+                📍 {{ event.location }} <br>
+                📅 {{ event.date|date:"M d, Y" }} <br>
+                🎟️ Seats left: {{ event.available_seats }}
+            </div>
+            <form method="post" action="{% url 'book_event' event.id %}">
+                {% csrf_token %}
+                <input type="number" name="seats" min="1" max="{{ event.available_seats }}" placeholder="Seats" required>
+                <button type="submit">Book</button>
+            </form>
+        </div>
+    {% empty %}
+        <p style="text-align:center; color:#444;">No events available at the moment.</p>
+    {% endfor %}
+</div>
+
+<style>
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.event-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: transform 0.2s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+}
+
+.event-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #6c63ff;
+}
+
+.event-details {
+    margin-bottom: 1rem;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+input[type="number"] {
+    width: 100px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+input:focus {
+    border-color: #6c63ff;
+    outline: none;
+    box-shadow: 0 0 6px rgba(108, 99, 255, 0.4);
+}
+
+button {
+    padding: 8px 16px;
+    background: #6c63ff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #5848c2;
+}
+</style>
+{% endblock %}

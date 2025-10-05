@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Event{% endblock %}
+
+{% block content %}
+<h2>Edit Event</h2>
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Event Title" value="{{ event.title }}" required>
+    <input type="text" name="location" placeholder="Location" value="{{ event.location }}" required>
+    <input type="date" name="date" value="{{ event.date|date:"M d, Y" }}" required>
+    <input type="number" name="seats" placeholder="Total Seats" value="{{ event.total_seats }}" required>
+    <button type="submit">Update Event</button>
+</form>
+
+<style>
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    form input, form button {
+        width: 100%;
+        padding: 12px 15px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+    form input:focus {
+        border-color: #007BFF;
+        outline: none;
+        box-shadow: 0 0 5px rgba(0,123,255,0.5);
+    }
+
+    form button {
+        background-color: #007BFF;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+
+    form button:hover {
+        background-color: #0056b3;
+    }
+</style>
+{% endblock %}

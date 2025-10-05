@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Create Event{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Create Event</h2>
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Event Title" required>
+        <input type="text" name="location" placeholder="Location" required>
+        <input type="date" name="date" required>
+        <input type="number" name="seats" placeholder="Total Seats" required>
+        <button type="submit">Create</button>
+    </form>
+</div>
+
+<style>
+    body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f4f8;
+    margin: 0;
+    min-height: 100vh;
+    }
+
+    .container {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    max-width: 400px;
+    margin: 40px auto; /* centered with some top margin */
+    position: relative;
+    z-index: 2;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    form input, form button {
+        width: 100%;
+        padding: 12px 15px;
+        margin: 12px 0 18px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        box-sizing: border-box;
+        transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    form input {
+        background: #f7fafd;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        color: #222;
+    }
+
+    form input::placeholder {
+        color: #888;
+        opacity: 1;
+    }
+
+    form input:focus {
+        border-color: #007BFF;
+        outline: none;
+        box-shadow: 0 0 8px rgba(0,123,255,0.18);
+        background: #eef6ff;
+    }
+
+    form button {
+        background: linear-gradient(90deg, #007BFF 60%, #0056b3 100%);
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 8px rgba(0,123,255,0.08);
+        transition: background 0.3s, box-shadow 0.2s;
+    }
+
+    form button:hover {
+        background: linear-gradient(90deg, #0056b3 60%, #007BFF 100%);
+        box-shadow: 0 4px 16px rgba(0,123,255,0.18);
+    }
+
+    @media (max-width: 500px) {
+        .container {
+            padding: 12px;
+            max-width: 98vw;
+        }
+        h2 {
+            font-size: 1.3rem;
+        }
+        form input, form button {
+            font-size: 15px;
+            padding: 10px 8px;
+        }
+    }
+</style>
+{% endblock %}
